@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Minimal Music Player</title>
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="player-card">
+        <div class="album-art" id="albumArt">
+            <i class="ri-music-2-fill"></i>
+        </div>
+
+        <div class="track-info">
+            <h2>Midnight City</h2>
+            <p>M83 • Hurry Up, We're Dreaming</p>
+        </div>
+
+        <div class="progress-area">
+            <div class="progress-container">
+                <div class="progress-bar"></div>
+            </div>
+            <div class="time-info">
+                <span>1:45</span>
+                <span>4:03</span>
+            </div>
+        </div>
+
+        <div class="controls">
+            <button class="btn-secondary"><i class="ri-shuffle-line"></i></button>
+            <button class="btn-secondary"><i class="ri-skip-back-fill"></i></button>
+
+            <button class="play-btn" id="playToggle">
+                <i class="ri-play-fill" id="playIcon"></i>
+            </button>
+
+            <button class="btn-secondary"><i class="ri-skip-forward-fill"></i></button>
+            <button class="btn-secondary"><i class="ri-repeat-line"></i></button>
+        </div>
+    </div>
+
+    <script>
+        const playBtn = document.getElementById('playToggle');
+        const playIcon = document.getElementById('playIcon');
+        const albumArt = document.getElementById('albumArt');
+        let isPlaying = false;
+
+        playBtn.addEventListener('click', () => {
+            isPlaying = !isPlaying;
+            if (isPlaying) {
+                playIcon.classList.replace('ri-play-fill', 'ri-pause-fill');
+                albumArt.classList.add('playing');
+            } else {
+                playIcon.classList.replace('ri-pause-fill', 'ri-play-fill');
+                albumArt.classList.remove('playing');
+            }
+        });
+    </script>
+</body>
+
+</html>
